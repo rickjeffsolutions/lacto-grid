@@ -1,0 +1,111 @@
+# lacto-grid .gitignore
+# last updated: ~tuesday night, muy tarde
+# Sven keeps committing his local configs AGAIN. este archivo existe por una razon.
+
+# === secrets / env ===
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+secrets.local.json
+config.local.*
+credentials.json
+# TODO: ask Fatima if we need to also ignore *.vault files (#441)
+
+# === python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.cover
+htmlcov/
+
+# === node (yes we have a dashboard, don't @ me) ===
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+# actually keep package-lock. idk. removing this line breaks things
+# !package-lock.json
+
+# === compiled / binary output ===
+*.so
+*.dylib
+*.dll
+*.exe
+*.o
+*.a
+bin/
+out/
+target/
+*.whl
+
+# === the torch situation. you know what you did. ===
+# three checkpoints. THREE. in the main branch. incredible.
+# see also: JIRA-8827, Dmitri's slack messages, my will to live
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+model_weights/
+runs/
+lightning_logs/
+wandb/
+
+# === data / fermentation dumps ===
+*.csv
+!tests/fixtures/*.csv
+*.parquet
+*.feather
+brine_export/
+sensor_dumps/
+raw_readings/
+# 압력 센서 데이터 절대 커밋하지 마세요 — too big, too messy
+*.h5
+*.hdf5
+
+# === ide / editor ===
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.cursor/
+
+# === docker / infra ===
+.terraform/
+*.tfstate
+*.tfstate.backup
+.vagrant/
+docker-compose.override.yml
+
+# === logs ===
+*.log
+logs/
+*.log.*
+
+# === misc junk ===
+scratch/
+tmp/
+TODO_local.md
+notes_personal/
+# пока не трогай это папку
+archive_old/
+.benchmarks_local/
